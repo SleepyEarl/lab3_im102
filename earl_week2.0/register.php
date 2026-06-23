@@ -52,8 +52,11 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $stmt->bind_param('sss', $username, $email, $hashed_password);
 
         if($stmt->execute()) {
-            $success = "Registration Success!";
+            $success = "Registration Success! Redirecting to login page...";
             $username = $email = "";
+            
+            //  2 seconds
+            header('Refresh: 2; url=login.php');
         } else {
             $errors[] = "Something went wrong during registration";
         }
@@ -128,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         button {
             width: 100%;
             padding: 12px;
-            background-color: #4a90e2;
+            background-color: #2563eb;
             border: none;
             border-radius: 4px;
             color: white;
@@ -140,10 +143,9 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         }
 
         button:hover {
-            background-color: #357abd;
+            background-color: #1d4ed8;
         }
 
-        /* Messages */
         .msg {
             padding: 12px;
             border-radius: 4px;
@@ -165,6 +167,23 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
         .msg-errors ul {
             padding-left: 20px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .login-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -211,6 +230,10 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
             </div>
             
             <button type="submit">Register</button>
+
+            <div class="login-link">
+                Already have an account? <a href="login.php">Login</a>
+            </div>
         </form>
     </div>
 

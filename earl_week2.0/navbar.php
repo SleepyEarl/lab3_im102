@@ -51,6 +51,10 @@
         letter-spacing: -0.5px;
     }
 
+    .sidebar-content {
+        flex: 1;
+    }
+
     .sidebar-section-title {
         font-size: 11px;
         text-transform: uppercase;
@@ -92,7 +96,21 @@
         color: var(--terracotta);
     }
 
-    /* Adjusted main container spacing for sidebar layout */
+    .sidebar-footer {
+        padding-top: 16px;
+        border-top: 1px solid #E5E7EB;
+        margin-top: auto;
+    }
+
+    .logout-link {
+        color: #DC2626 !important;
+    }
+
+    .logout-link:hover {
+        background-color: #FEE2E2 !important;
+        color: #991B1B !important;
+    }
+
     .main-container {
         margin-left: 260px;
         width: calc(100% - 260px);
@@ -107,30 +125,42 @@
         <span class="sidebar-brand-text">Inventory Sys</span>
     </div>
     
-    <div class="sidebar-section-title">Core</div>
-    <ul class="sidebar-links">
-        <li>
-            <a href="index.php" class="<?= (basename($_SERVER['PHP_SELF']) == 'index.php') ? 'active-link' : '' ?>">
-                Products
-            </a>
-        </li>
-    </ul>
+    <div class="sidebar-content">
+        <div class="sidebar-section-title">Core</div>
+        <ul class="sidebar-links">
+            <li>
+                <a href="index.php" class="<?= (basename($_SERVER['PHP_SELF']) == 'index.php') ? 'active-link' : '' ?>">
+                    Products
+                </a>
+            </li>
+        </ul>
 
-    <div class="sidebar-section-title">Finance</div>
-    <ul class="sidebar-links">
-        <li>
-            <a href="report.php" class="<?= (basename($_SERVER['PHP_SELF']) == 'report.php') ? 'active-link' : '' ?>">
-                Reports
-            </a>
-        </li>
-    </ul>
+        <div class="sidebar-section-title">Finance</div>
+        <ul class="sidebar-links">
+            <li>
+                <a href="report.php" class="<?= (basename($_SERVER['PHP_SELF']) == 'report.php') ? 'active-link' : '' ?>">
+                    Reports
+                </a>
+            </li>
+        </ul>
 
-    <div class="sidebar-section-title">Management</div>
-    <ul class="sidebar-links">
-        <li>
-            <a href="add.php" class="<?= (basename($_SERVER['PHP_SELF']) == 'add.php') ? 'active-link' : '' ?>">
-                Add Product
-            </a>
-        </li>
-    </ul>
+        <div class="sidebar-section-title">Management</div>
+        <ul class="sidebar-links">
+            <li>
+                <a href="add.php" class="<?= (basename($_SERVER['PHP_SELF']) == 'add.php') ? 'active-link' : '' ?>">
+                    Add Product
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <ul class="sidebar-links">
+            <li>
+                <a href="logout.php" class="logout-link" onclick="return confirm('Are you sure you want to log out?');">
+                    Logout
+                </a>
+            </li>
+        </ul>
+    </div>
 </div>

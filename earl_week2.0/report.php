@@ -1,5 +1,8 @@
 <?php
+require_once 'auth.php';
 require_once 'config.php';
+requireLogin();
+requireAdmin();
 
 $summary_sql = "SELECT COUNT(id) AS total_products, IFNULL(SUM(stock), 0) AS total_stock FROM products";
 $summary_result = $conn->query($summary_sql);

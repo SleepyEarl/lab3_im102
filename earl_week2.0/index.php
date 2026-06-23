@@ -1,5 +1,7 @@
 <?php
+require_once 'auth.php';
 require_once 'config.php';
+requireLogin();
 
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $category = isset($_GET['category']) ? trim($_GET['category']) : '';

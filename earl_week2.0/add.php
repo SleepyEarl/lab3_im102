@@ -1,5 +1,7 @@
 <?php
 require_once 'config.php';
+requireAdmin();
+
 $is_modal_request = isset($_GET['modal']);
 
 $categories = $conn->query('SELECT id, name FROM categories ORDER BY name');
